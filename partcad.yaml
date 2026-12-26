@@ -1,0 +1,128 @@
+# PartCAD package: ERPNext, as two suppliers.
+#
+# Published as //pub/svc/inventory/erpnext. 'stock' is what ERPNext has on the shelf:
+# a part comes from there when enough of it is there and free. 'purchasing' is
+# the vendors ERPNext buys from, at the prices it has for them, and an order is a
+# purchase order in ERPNext. Both are one script, erpnext.py, told apart by 'role',
+# asking ERPNext's API with credentials of the user's own. What they answer PartCAD
+# is worked out by PartCAD's toolkit for inventory systems, 'partcad_inventory'.
+# See the README.
+name: //pub/svc/inventory/erpnext
+
+desc: |
+  ERPNext as a supplier: parts already on your shelves are found there first,
+  counted as free or at the cost ERPNext has for them, and issued from stock (a Stock Entry)
+  when you order; and what is not on them is quoted at your vendors' prices in
+  ERPNext, and ordered as a purchase order there.
+url: https://erpnext.com
+
+# The first PartCAD with 'partcad_inventory', which this is built on.
+partcad: ">=0.10.148"
+
+manufacturable: false
+
+docs:
+  name: ERPNext for PartCAD
+  usage: |
+    ```shell
+    pc login //pub/svc/inventory/erpnext:stock
+    pc supply find --provider //pub/svc/inventory/erpnext:stock :my-part#10
+    pc supply quote --provider //pub/svc/inventory/erpnext:purchasing :my-part#10
+    ```
+
+suppliers:
+  stock:
+  purchasing:
+
+providers:
+  stock:
+    type: store
+    path: erpnext.py
+    desc: What ERPNext has in stock. Has a part only when enough of it is there and free.
+    parameters:
+      role:
+        type: string
+        enum: [stock]
+        default: stock
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your ERPNext, such as https://example.frappe.cloud. Set by 'pc login', or ERPNEXT_URL.
+      api_key:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The API key of your ERPNext user. Set by 'pc login', or ERPNEXT_API_KEY.
+      api_secret:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Its API secret. Set by 'pc login', or ERPNEXT_API_SECRET. Never set it in a package.
+      company:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The company whose stock, prices and orders these are. Needed only where ERPNext has several.
+      location:
+        type: string
+        default: ""
+        desc: >-
+          Take from here alone: a warehouse, or a group of them, by its name, and what is inside it. Anywhere
+          unless said.
+      useCost:
+        type: bool
+        default: false
+        desc: >-
+          Count what is taken at the cost ERPNext has for it, rather than as free
+          (0.00). A part ERPNext has no cost for has no price then.
+      currency:
+        type: string
+        default: ""
+        desc: What to say 0.00 in, such as EUR. Your own currency unless said.
+
+  purchasing:
+    type: store
+    path: erpnext.py
+    desc: The vendors ERPNext knows, at the prices it has for them. An order is a purchase order in ERPNext.
+    parameters:
+      role:
+        type: string
+        enum: [purchasing]
+        default: purchasing
+        desc: Which of the two suppliers this is. Leave it as it is.
+      url:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The address of your ERPNext, such as https://example.frappe.cloud. Set by 'pc login', or ERPNEXT_URL.
+      api_key:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The API key of your ERPNext user. Set by 'pc login', or ERPNEXT_API_KEY.
+      api_secret:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          Its API secret. Set by 'pc login', or ERPNEXT_API_SECRET. Never set it in a package.
+      company:
+        type: string
+        default: ""
+        shared: true
+        desc: >-
+          The company whose stock, prices and orders these are. Needed only where ERPNext has several.
+      placeOrders:
+        type: bool
+        default: false
+        desc: >-
+          Place the purchase orders 'pc supply order' makes. Left as drafts, for
+          you to review and send, unless said.
