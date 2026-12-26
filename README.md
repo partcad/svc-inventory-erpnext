@@ -8,7 +8,7 @@ made for `//pub/svc/inventory/erpnext` in the public index:
 * **`:purchasing`** is the vendors ERPNext knows, at the prices it has for them. An order is a
   purchase order in ERPNext, left for you to review and send.
 
-Both are one script, `erpnext.py`, over [ERPNext's API](https://docs.frappe.io/framework/user/en/api/rest). They need PartCAD 0.10.148 or
+Both are one script, `erpnext.py`, over [ERPNext's API](https://docs.frappe.io/framework/user/en/api/rest). They need PartCAD 0.10.149 or
 newer.
 
 ## Setting it up
