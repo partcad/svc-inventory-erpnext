@@ -236,6 +236,24 @@ def test_what_erpnext_says_is_passed_on(ask, erpnext, cart):
         order(ask, BUY, quote)
 
 
+def test_open(opened, erpnext, system):
+    for parameters in (STOCK, BUY):
+        assert opened(parameters) == {"url": URL + "/app/item"}
+    assert system.asked == []  # nobody has to be asked for that
+    assert opened(STOCK, vendor="Texas Instruments", sku="LM358DR") == {
+        "url": URL + "/app/item/IC-LM358",
+        "message": "Texas Instruments LM358DR is IC-LM358 in ERPNext",
+    }
+    said = opened(STOCK, vendor="mcmaster", sku="nope")
+    assert said["url"] == URL + "/app/item" and "nope" in said["message"]
+
+
+def test_open_wants_an_address_for_the_whole_and_a_key_for_an_item(opened, erpnext):
+    assert opened(dict(STOCK, api_key="")) == {"url": URL + "/app/item"}
+    assert "pc login" in opened(dict(STOCK, api_key=""), vendor="erpnext", sku="SCR-M3-8")["login"]
+    assert "pc login" in opened(dict(STOCK, url=""))["login"]
+
+
 def test_who_asks(ask, erpnext, system):
     ask("avail", STOCK, vendor="erpnext", sku="SCR-M3-8", count=1)
     assert {headers["Authorization"] for headers in system.headers} == {"token key:secret"}

@@ -101,6 +101,10 @@ class ERPNext(i.Inventory):
     def desk(self, doctype, name):
         return "%s/app/%s/%s" % (self.base, doctype.lower().replace(" ", "-"), urllib.parse.quote(name, safe=""))
 
+    def home(self):
+        """The list of items: the address itself can be the company's website. Nothing while there is no address."""
+        return self.base and self.base + "/app/item"
+
     # -- whose --
 
     def company(self):
@@ -417,5 +421,5 @@ class ERPNext(i.Inventory):
 
 
 # Last, so that everything above is defined when PartCAD runs this.
-if __name__ in ("login", "avail", "quote", "caps", "order"):
+if __name__ in ("login", "avail", "quote", "caps", "order", "open"):
     output = i.serve(ERPNext)

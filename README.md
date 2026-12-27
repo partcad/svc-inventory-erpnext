@@ -65,6 +65,14 @@ A part is looked up by the `vendor` and `sku` it declares:
 ordered once: what it made is looked for by its marker, and a second order of the same quote is
 refused.
 
+```shell
+pc supply open -p erpnext:stock :my-robot
+```
+
+opens the item in ERPNext, in the browser `pc login` uses. **Find in...** on a part in PartCAD's
+editor extension does the same. Without a part, or with one ERPNext does not have, its list of
+items opens. This needs a PartCAD newer than 0.10.152.
+
 ## Settings
 
 Enrich a provider in your package, and list that one among its suppliers:
@@ -105,9 +113,9 @@ the provider, the one `pc login` said.
 
 ## What it was checked against
 
-Run by hand against ERPNext 15, for everything in this README, with pricing rules that set a
-rate, a discount and a margin. Not run against ERPNext 16, which renames an argument of the
-method that prices are asked of; both names are sent.
+Run by hand against ERPNext 15, for everything in this README but `pc supply open`, with pricing
+rules that set a rate, a discount and a margin. Not run against ERPNext 16, which renames an
+argument of the method that prices are asked of; both names are sent.
 
 ## Tests
 
