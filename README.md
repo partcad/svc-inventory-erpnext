@@ -3,8 +3,9 @@
 [ERPNext](https://erpnext.com) as two suppliers of what your [PartCAD](https://partcad.org) designs are made of,
 made for `//pub/svc/inventory/erpnext` in the public index:
 
-* **`:stock`** is what is on your shelves already. It has a part only when enough of it is there
-  and free, and it is free of charge, or, with `useCost`, at the cost ERPNext has for it;
+* **`:stock`** is what is on your shelves already. What is reserved for something else is not
+  there. When there are too few for what you need, those are taken and only the rest is bought.
+  It is free of charge, or, with `useCost`, at the cost ERPNext has for it;
 * **`:purchasing`** is the vendors ERPNext knows, at the prices it has for them. An order is a
   purchase order in ERPNext, left for you to review and send.
 
@@ -108,7 +109,10 @@ the provider, the one `pc login` said.
   list, the Item Prices in it and the Pricing Rules over them.
 * ERPNext rounds a rate to the site's Currency Precision, two digits unless an administrator
   says more. Parts priced below a cent need it to say more.
-* All of an order is in stock or none of it is taken from there: there is no part of a line.
+* When there are fewer than you need, `pc supply` takes those from here and asks your next
+  supplier for the rest: with four of ten screws free, six are bought. That takes PartCAD
+  0.10.155 or newer; an older one takes all of a part from one supplier.
+* An order is of all that was quoted: when some of it is no longer there, nothing is taken.
 * A quote is before tax and shipping, and in one currency.
 
 ## What it was checked against
